@@ -6,9 +6,19 @@
     <description>Personal blog</description>
     <link>http://localhost:4000/</link>
     <atom:link href="http://localhost:4000/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Wed, 28 Oct 2026 13:12:16 +0100</pubDate>
-    <lastBuildDate>Wed, 28 Oct 2026 13:12:16 +0100</lastBuildDate>
+    <pubDate>Thu, 05 Nov 2026 12:55:10 +0100</pubDate>
+    <lastBuildDate>Thu, 05 Nov 2026 12:55:10 +0100</lastBuildDate>
     <generator>Jekyll v4.4.1</generator>
+    
+      <item>
+        <title>EU AI Act</title>
+        <description>What the EU AI Act entails.</description>
+        <pubDate>Thu, 05 Nov 2026 00:00:00 +0100</pubDate>
+        <link>http://localhost:4000/2026/11/05/ai-act.html</link>
+        <guid isPermaLink="true">http://localhost:4000/2026/11/05/ai-act.html</guid>
+        
+        
+      </item>
     
       <item>
         <title>This</title>
