@@ -9,16 +9,16 @@ body[data-theme="minimal"] {
     }
 
     button {
-        background-color: #393939;
+        background-color: #303030;
         color: white;
-        border: 0.1rem solid #404040;
+        border: 0.1rem solid #3c3c3c;
         border-radius: 0.25rem;
         padding: 0.25rem;
     }
 
     input {
-        background-color: #393939;
-        border: 0.1rem solid #404040;
+        background-color: #303030;
+        border: 0.1rem solid #3c3c3c;
         border-radius: 0.25rem;
         padding: 0.25rem;
         color: white;
@@ -67,6 +67,14 @@ body[data-theme="minimal"] {
             > h3 {
                 padding-bottom: 0.1rem;
             }
+
+            > ul {
+                > li {
+                    > a{
+                        color: #a6eeff;
+                    }
+                }
+            }
         }
     }
 
@@ -85,6 +93,14 @@ body[data-theme="minimal"] {
                 > .top {
                     > a {
                         font-weight: bold;
+                    }
+
+                    > ul {
+                        > li {
+                            > a {
+                                color: #a6eeff;
+                            }
+                        }
                     }
                 }
 
