@@ -8,6 +8,27 @@ body[data-theme="minimal"] {
         color: white;
     }
 
+    button {
+        background-color: #393939;
+        color: white;
+        border: 0.1rem solid #404040;
+        border-radius: 0.25rem;
+        padding: 0.25rem;
+    }
+
+    input {
+        background-color: #393939;
+        border: 0.1rem solid #404040;
+        border-radius: 0.25rem;
+        padding: 0.25rem;
+        color: white;
+
+        &:focus {
+            outline: none;
+            border: 0.1rem solid #222222;
+        }
+    }
+
     > #middle {
         > nav {
             > div {
