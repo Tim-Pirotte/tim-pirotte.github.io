@@ -29,12 +29,6 @@ body[data-theme="minimal"] {
         }
     }
 
-    > header {
-        > a {
-            padding-left: 0.75rem;
-        }
-    }
-
     > #middle {
         > nav {
             background-color: #0f0f0f;
@@ -50,16 +44,6 @@ body[data-theme="minimal"] {
 
                 > ul {
                     gap: 0.5rem;
-                }
-            }
-        }
-
-        > main {
-            h1 {
-                padding-left: 0.75rem;
-
-                @media (min-width: 768px) {
-                    padding-left: 0;
                 }
             }
         }
@@ -88,12 +72,7 @@ body[data-theme="minimal"] {
 
     #posts {
         > .top {
-            padding-left: 0.75rem;
             margin-top: 1rem;
-
-            @media (min-width: 768px) {
-                padding-left: 0;
-            }
         }
 
         > ul {
