@@ -29,12 +29,37 @@ body[data-theme="minimal"] {
         }
     }
 
+    > header {
+        > a {
+            padding-left: 0.75rem;
+        }
+    }
+
     > #middle {
         > nav {
+            background-color: #0f0f0f;
+            padding: 0.75rem;
+            border: 0.1rem solid #1d1d1d;
+            border-radius: 0.25rem;
+
             > div {
                 > h2 {
                     font-weight: bold;
                     padding-bottom: 0.25rem;
+                }
+
+                > ul {
+                    gap: 0.5rem;
+                }
+            }
+        }
+
+        > main {
+            h1 {
+                padding-left: 0.75rem;
+
+                @media (min-width: 768px) {
+                    padding-left: 0;
                 }
             }
         }
@@ -42,7 +67,12 @@ body[data-theme="minimal"] {
 
     #posts {
         > .top {
+            padding-left: 0.75rem;
             margin-top: 1rem;
+
+            @media (min-width: 768px) {
+                padding-left: 0;
+            }
         }
 
         > ul {
@@ -56,6 +86,10 @@ body[data-theme="minimal"] {
                     > a {
                         font-weight: bold;
                     }
+                }
+
+                > p {
+                    padding: 0.25rem 0;
                 }
             }
         }
