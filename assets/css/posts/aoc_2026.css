@@ -1,0 +1,38 @@
+---
+---
+
+body[data-theme="default"] {
+    background: url("{{ '/assets/images/default-theme/posts/aoc_2026.gif' | relative_url }}");
+
+    code {
+        display: block;
+        border: 0.2rem solid #0e1551;
+        margin: 0.5rem 0;
+        padding: 0.75rem;
+        line-height: 140%;
+        border-radius: 0.2rem;
+        background-color: #0a0a36b8;
+    }
+
+    .green {
+        color: #0bac10;
+    }
+
+    .gold {
+        color: #ffc61b;
+    }
+
+    .window-icons {
+        > div {
+            background-color: rgb(43, 51, 44);
+            box-shadow: 0.05rem 0.05rem rgb(32, 37, 32), -0.05rem -0.05rem rgb(54, 64, 55);
+        }
+    }
+
+    > #middle {
+        > nav {
+            background: url("{{ '/assets/images/default-theme/posts/aoc_2026_nav.gif' | relative_url }}");
+            border-color: rgb(28, 34, 29);
+        }
+    }
+}
