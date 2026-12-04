@@ -134,17 +134,15 @@ So we do (6 - <span class="gold">^</span>) + <span class="green">^</span>.</code
     For this we would have to convert a boolean into an integer which is not directly supported in Go.
     We can write an if-else statement and hope that the compiler removes the branch or we can cast an unsafe pointer.
 </p>
-<pre><code>var condition int
+<pre><code>condition := 0
 
 if <span class="green">^</span> <= <span class="gold">^</span> {
     condition = 1
-} else {
-    condition = 0
 }</code></pre>
 <pre><code>// We need an address for the pointer which a value doesn't have
 conditionBool := <span class="green">^</span> <= <span class="gold">^</span>
 condition := int(*(*byte)(unsafe.Pointer(&conditionBool)))</code></pre>
-<p>These three implementations where benchmarked with benchmark tests and here are the benchstat results</p>
+<p>These four implementations where benchmarked with benchmark tests and here are the benchstat results</p>
 <pre><code>              sec/op
 Branched-16   3.412µ ± 4%
 Mod-16        3.273µ ± 6%
