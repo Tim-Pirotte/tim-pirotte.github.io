@@ -22,6 +22,14 @@ body[data-theme="default"] {
         color: #ffc61b;
     }
 
+    .red {
+        color: #ff2424;
+    }
+
+    .blue {
+        color: #2d42ff;
+    }
+
     .window-icons {
         > div {
             background-color: rgb(43, 51, 44);

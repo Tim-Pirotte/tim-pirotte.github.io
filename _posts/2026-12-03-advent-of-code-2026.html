@@ -94,3 +94,157 @@ for each number:
 heapify frequencies
 
 heap pop * heap pop * heap pop</code></pre>
+<h4>Day 2: Fulminating Farmland</h4>
+<p>
+    In part 1 we need to accumulate distance traveled over a repeating sequence where the 
+    next target letter is provided. There are a few ways to do this. I tried out three versions.
+    There are two cases so we could use an if statement to determine the formula.
+    The next character can be before the current character in the sequence or after.
+</p>
+<pre><code>Current: <span class="gold">gold</span>
+Next: <span class="green">green</span>
+
+roygbv
+ <span class="gold">^</span>  <span class="green">^</span>
+Here the distance is simply <span class="green">^</span> - <span class="gold">^</span>.
+
+roygbv
+  <span class="green">^</span><span class="gold">^</span>
+The distance here is from <span class="gold">^</span> to the end and from the start to <span class="green">^</span>.
+So we do (6 - <span class="gold">^</span>) + <span class="green">^</span>.</code></pre>
+<p>
+    We can do the same thing with a modulo calculation.
+</p>
+<pre><code>(<span class="green">^</span> - <span class="gold">^</span> + 5) % 6 + 1</code></pre>
+<p>
+    We need to convert the letters to positions. We could use a map for this as well as a switch.
+    I tried the map but it seems that the Go compiler does not optimize it to a lookup table
+    spending 50ms of 150ms on my machine doing hash lookups. Using a switch completely removed 
+    the 50ms making it a third faster. They are great and I wished that languages had better 
+    tooling for them instead of making programmers trade the performance when using interfaces
+    which often use dynamic dispatch even when in practice most of them wont be created 
+    outside of the program so the compiler knows all possible implementaations.
+</p>
+<p>
+    There is another version that I would like to benchmark which is where we integrate the condition
+    into the formula.
+</p>
+<pre><code>condition * (<span class="green">^</span> - <span class="gold">^</span>) + (1 - condition) * ((6 - <span class="gold">^</span>) + <span class="green">^</span>)</code></pre>
+<p>
+    For this we would have to convert a boolean into an integer which is not directly supported in Go.
+    We can write an if-else statement and hope that the compiler removes the branch or we can cast an unsafe pointer.
+</p>
+<pre><code>var condition int
+
+if <span class="green">^</span> <= <span class="gold">^</span> {
+    condition = 1
+} else {
+    condition = 0
+}</code></pre>
+<pre><code>// We need an address for the pointer which a value doesn't have
+conditionBool := <span class="green">^</span> <= <span class="gold">^</span>
+condition := int(*(*byte)(unsafe.Pointer(&conditionBool)))</code></pre>
+<p>These three implementations where benchmarked with benchmark tests and here are the benchstat results</p>
+<pre><code>              sec/op
+Branched-16   3.412µ ± 4%
+Mod-16        3.273µ ± 6%
+Unsafe-16     2.895µ ± 2%
+Int-16        2.982µ ± 2%
+geomean       3.133µ</code></pre>
+<p>
+    Even though the unsafe version has more instructions it still outperforms the modulo version.
+    The DIV instruction on x86 has quite a high latency and throughput compared to things like addition and multiplication.
+</p>
+<p>
+    Lastly let's take a look at the generated assembly since now we don't really know what it is doing.
+</p>
+<pre><code>Branched
+
+main_implementationBranched_pc135:
+  CMPL SI, BP                           ; Evaluate the if statement expression
+  JGT <span class="red">main_implementationBranched_pc148</span> ; Jump if false
+  SUBL SI, BP                           ; Subtract <span class="gold">^</span> and <span class="green">^</span>
+  SUBL BP, BX                           ; Subtract the previous value from the result
+  ADDL $6, BX                           ; Add 6 to the result
+  JMP <span class="blue">main_implementationBranched_pc38</span>  ; Exit the if block
+<span class="red">main_implementationBranched_pc148</span>:
+  MOVL SI, DI
+  SUBL BP, SI                           ; Subtract <span class="green">^</span> and <span class="gold">^</span>
+  ADDL SI, BX                           ; Add to the result
+  MOVL DI, SI
+  JMP <span class="blue">main_implementationBranched_pc38</span>  ; Exit the else block
+</code></pre>
+<pre><code>Modulo
+
+main_implementationMod_pc41:
+  MOVL SI, main.n(SP)
+  SUBL BP, SI                     ; Subtract <span class="green">^</span> and <span class="gold">^</span>
+  LEAL 5(SI), BP                  ; Add 5
+
+  ; The compiler turn the % into a magic number multiplication
+  MOVL BP, main..autotmp_11+4(SP)
+  SARL $31, BP
+  MOVL main..autotmp_11+4(SP), AX
+  MOVL $-1431655765, DI
+  IMULL DI
+  LEAL 5(SI)(DX*1), DI
+  SARL $2, DI
+  SUBL BP, DI
+  LEAL (DI)(DI*2), DI
+  SHLL $1, DI
+  SUBL DI, SI
+  LEAL 6(SI)(BX*1), BX
+  MOVL main..autotmp_10+8(SP), SI
+  
+  LEAL 1(SI), AX                  ; Add 1
+  MOVL main.data+16(SP), DX
+  MOVL main.n(SP), BP
+</code></pre>
+<pre><code>Unsafe
+
+main_implementationUnsafe_pc41:
+  MOVL SI, main.pos(SP)
+  ; Compute the if part
+  MOVL BX, DI
+  SUBL SI, BX
+  ADDL $-6, BX
+  NEGL BX
+
+  ; Compute the else part
+  SUBL DI, SI
+  MOVL SI, main..autotmp_12+4(SP)
+  
+  INCL DX
+  MOVL main.pos(SP), SI           
+  CMPL SI, DI                     ; Evaluate the condition
+  SETLE DI                        ; Set byte to 1 if true
+
+  MOVBLZX DI, DI                  ; Turn the byte into a 32-bit number
+  IMULL DI, BX                    ; Multiply the condition
+  
+  ; Calculate the inverse of the condition
+  DECL DI
+  NEGL DI
+
+  MOVL main..autotmp_12+4(SP), SI
+  IMULL DI, SI                    ; Multiply the inverse of the condition
+  ADDL BX, SI
+  ADDL SI, BP                     ; Combine both sides of the expression
+  MOVL main.pos(SP), BX
+</code></pre>
+<pre><code>If-else statement for boolean conversion
+  
+; Almost the same as unsafe except for the order of some instruction
+; The conversion however is exactly the same 
+CMPL SI, DI
+SETLE DI
+</code></pre>
+<p>
+    I would avoid the unsafe package in production code but if this was in a hot loop 
+    then I would definitely use the bool to integer conversion implementation with the if statement.
+</p>
+<p>
+    For part 2 we can simply sort the sequence in order of appearance in the pattern.
+    A friend of mine has a much better and optimized solution for part 2.
+    He just counts how often each letter occurs since they are all grouped anyway.
+</p>
